@@ -11,7 +11,7 @@ Arabic UX writing is not translation with Arabic letters. Good Arabic interface 
 
 Use this skill when creating, editing, localizing, or auditing Arabic interface text: buttons, labels, errors, success messages, empty states, forms, onboarding, tooltips, modals, notifications, headings, help text, settings, permissions, checkout, subscription flows, and Arabic terminology systems.
 
-**Key sources:** This skill draws on أحمد الغامدي's العرنجية for structural and semantic calques from English, المرادي's الجنى الداني for preposition semantics, and العيوني's الصرف الصغير for morphology rules such as اسم التفضيل، اسم المفعول، and passive forms.
+Consult the [source register](references/source-register.md) when checking a disputed rule, validating a regional claim, or approving a new reference. In audits, distinguish a language error, a meaning or product-state error, a localization defect, and an editorial preference. Give the reason for each substantive edit.
 
 ---
 
@@ -31,11 +31,11 @@ If the needed context is missing and the task is small, infer sensible defaults 
 
 - Product domain and user goal.
 - UI element type: button, title, helper text, toast, modal, empty state, notification, form label, etc.
-- Audience and locale: Saudi, Gulf, Egypt, Levant, pan-Arab, enterprise, youth, government, consumer.
+- Audience and locale: target language and market, intended readers, and product domain. Use simplified MSA for a broad Arabic audience.
 - Register: فصحى مبسطة by default; formal only when context requires it.
-- Gender strategy: masculine default, masdar labels, or personalized gendered copy.
+- Address strategy for this audience and surface, such as a direct imperative, a verbal noun, or wording that does not require gendered address.
 - Space limits: character count, button width, notification title length, mobile constraints.
-- Numeral style: Western Arabic numerals `1, 2, 3` or Eastern Arabic numerals `١، ٢، ٣`.
+- Target locale and numbering system, currency, calendar, and time zone when relevant.
 - Technical constraints: placeholders, variables, tags, links, product names, pluralization keys.
 - Flow context: what happened before this message and what the user should do next.
 
@@ -45,8 +45,8 @@ When the user gives no extra context, assume:
 
 - Register: **فصحى مبسطة**.
 - Tone: clear, warm, professional, not playful unless requested.
-- Gender: masculine imperative for direct actions, unless the product uses masdar labels.
-- Numerals: keep the style already present in the user's copy; otherwise use Western Arabic numerals in tech contexts.
+- Address: preserve the product convention. Use a clear verbal noun or neutral rephrasing when it suits the component and public audience. A singular imperative is an option for a direct instruction.
+- Numbers and dates: follow the product locale and formatter. For static examples with no locale context, follow any supplied convention and treat sample digits as illustrative.
 - Diacritics: avoid تشكيل except where needed to prevent ambiguity.
 - Product names, brand names, placeholders, and code-like strings: preserve exactly.
 
@@ -98,15 +98,7 @@ Ask:
 
 ### 2. موجز — Concise
 
-Use the fewest Arabic words that preserve meaning, tone, and trust. Cut filler before cutting useful guidance.
-
-| Element | Target |
-|---|---|
-| Buttons | 1-3 words, 4 max |
-| Titles | 2-5 words |
-| Errors | 8-15 words including recovery |
-| Instructions | 15 words max |
-| Notification title + body | 10-15 words total when possible |
+Use the fewest Arabic words that preserve meaning, tone, and trust. Fit the actual component, device and text size. A clear next step or required disclosure is worth the space.
 
 ### 3. طبيعي — Natural
 
@@ -132,25 +124,11 @@ Do not force verb-first wording everywhere. Headings, status labels, empty state
 - Good heading: `إعدادات الحساب`
 - Good status: `الحساب مُفعّل`
 
-### Avoid `تم` by Default
+### Choose the clearest confirmation
 
-`تم` + مصدر is often an English passive calque. Before choosing the replacement, ask: **who performed the action?**
+Match the message to what happened. For user actions, `أكملت القراءة` can acknowledge the user. For system actions, use a light passive (`حُفظت التغييرات`), name the actor when useful (`أرسلنا الرسالة`), or describe a verified state (`حسابك جاهز`). Keep tone consistent on comparable screens.
 
-**The user performed the action themselves** (the app is just a tool):
-- Use direct past tense addressed to the user: `سبّحت` · `أكملت القراءة` · `أنهيت التمرين`
-
-**The user triggered it but the system executed it:**
-- Pick ONE style for the whole product and use it everywhere:
-  - Passive when light: `حُفظت التغييرات`
-  - Active with نحن when warmer: `أرسلنا الرسالة`
-  - Nominal when clearer: `حسابك جاهز`
-- Do not mix styles: if the product uses نحن, use it for all system actions — not نحن here and passive there and nominal elsewhere.
-
-**Weight test:** read the passive aloud. Short passives flow (حُفظ، حُذف، أُلغي، أُرسل). Heavy passives with تشديد don't (سُجِّل، اسْتُكْمِل) — switch to نحن active or nominal instead.
-
-**The only valid `تم`:** when تمّ carries its real meaning — a process that genuinely *reaches completion*: `تمّ التحميل` · `تمّ الدفع` (and even here `اكتمل التحميل` is usually cleaner). Everything else (`تم الحفظ` = was saved, `تمت الموافقة` = was approved) is the passive calque, regardless of register — every such case has a light native passive (`حُفظ`، `أُرسل`، `أُجّل`), an active نحن, or a nominal sentence.
-
-**Don't be fooled by the formal register:** `تم` + مصدر saturates official Arabic — bank messages, government portals, legalese (`تمت الموافقة`، `تم استلام طلبكم`). That prevalence is the calque spreading, not a license. Formality does not redeem it.
+Treat `تمّ` with a verbal noun as an editorial review cue. A direct alternative often reads more clearly in short confirmations. Preserve wording required by the product, and use `اكتمل التحميل` when completion is the state you mean.
 
 ### Avoid `قم بـ` and `القيام بـ`
 
@@ -166,17 +144,16 @@ Arabic nominal sentences do not need `هو` or `هي` as an English-style copula
 - Good: `حسابك جاهز`
 - Avoid: `حسابك هو جاهز`
 
-### Choose One Gender Strategy
+### Match the address to the surface
 
-Arabic verbs encode gender. Consistency matters more than the specific strategy.
-
-| Strategy | Example | Use When |
+| Approach | Example | Use |
 |---|---|---|
-| Masculine imperative | `أضف عنوانًا` | Default for most products; direct and natural. |
-| Masdar labels | `إضافة عنوان` | Neutral, formal, menu-like interfaces. |
-| Personalized | `أضف` / `أضيفي` | Product has reliable gender data and rendering support. When gender is unknown, default to masculine — it is the grammatical أصل in Arabic. |
+| Direct instruction | `أضف عنوانًا` | Guided tasks when the product uses a direct voice. |
+| Verbal noun | `إضافة عنوان` | Buttons and menus where the noun works as an action label. |
+| Neutral phrasing | `يمكن إضافة عنوان آخر` | Public guidance where the audience is unspecified and the wording still reads naturally. |
+| Personalized | `أضف` / `أضيفي` | Use an explicit preference supported by the product. Provide a natural neutral branch for missing or unspecified preferences. |
 
-Never mix imperative and masdar labels in the same flow without a deliberate reason.
+Align equivalent actions. A verbal noun on a button can accompany a direct instruction in its helper text. Use the appropriate agreement when referring to an identified person. For inclusive wording see the [UN Arabic guidelines](https://static.un.org/ar/gender-inclusive-language/guidelines.shtml).
 
 ### Cut Common Filler
 
@@ -184,7 +161,7 @@ Never mix imperative and masdar labels in the same flow without a deliberate rea
 - `هذا / هذه` when obvious: `تفاصيل طلبك`, not `هذه تفاصيل طلبك`.
 - `هنا / من هنا` when the UI location is obvious: `استعرض طلباتك`, not `استعرض طلباتك من هنا`.
 - `بنجاح` in most success messages: `حُفظت التغييرات`, not `تم الحفظ بنجاح`.
-- `عملية` before actions: `إتمام الدفع`, not `إتمام عملية الدفع`.
+- `عملية` before actions: `إتمام الدفع` for the action.
 - `الخاص بك`: `حسابك`, not `الحساب الخاص بك`.
 
 ### Avoid Structural Calques
@@ -199,85 +176,25 @@ Check `references/anti-patterns.md` when reviewing for عرنجي. Common fixes:
 
 ---
 
-## Production Localization Rules
+## Production localization
 
-### Preserve Technical Tokens Exactly
+Read the [production localization guide](references/production-localization.md) for dynamic values, ICU messages, bidirectional text, locale formatting, and accessibility checks.
 
-Do not change, reorder, translate, or remove placeholders unless explicitly asked.
-
-Preserve:
-
-- Variables: `{name}`, `{count}`, `%s`, `%d`, `$1`, `{{userName}}`.
-- ICU syntax: `{count, plural, one {...} other {...}}`.
-- Tags: `<strong>`, `</a>`, `<0>...</0>`.
-- Links, URLs, emails, filenames, API names, plan IDs, and product names.
-
-If Arabic grammar requires a different word order around a placeholder, move surrounding words but keep the placeholder intact.
-
-- Source: `Welcome, {name}`
-- Arabic: `مرحبًا، {name}`
-
-### Handle Arabic Plurals Deliberately
-
-Arabic plural logic is not English singular/plural. When count is dynamic, ask for the i18n system or provide count categories.
-
-Use categories when possible:
-
-| Count | Category | Example |
-|---|---|---|
-| 0 | zero | `لا توجد رسائل` |
-| 1 | one | `رسالة واحدة` |
-| 2 | two | `رسالتان` |
-| 3-10 | few | `{count} رسائل` |
-| 11+ | many/other | `{count} رسالة` |
-
-Do not write one generic string if it will be wrong for common counts.
-
-### Respect RTL and Mixed Text
-
-Arabic is RTL, but product names, emails, codes, and many technical tokens are LTR. Keep mixed strings short and test visual order when possible.
-
-- Good: `سجّل الدخول باستخدام Google`
-- Good: `أرسلنا الرمز إلى name@example.com`
-- Good: `استخدم الرمز SAVE20 عند الدفع`
-
-Avoid slash alternatives in Arabic UI copy. Use `أو`.
-
-- Good: `البريد الإلكتروني أو رقم الهاتف`
-- Avoid: `البريد الإلكتروني/رقم الهاتف`
-
-### Numerals, Currency, Dates, and Units
-
-Numeral style is the writer's call, set once per product and locale, then applied consistently. If there's no existing convention:
-
-- Western digits (`3`, `24`, `2026`) are common in tech products.
-- Eastern digits (`٣`، `٢٤`، `٢٠٢٦`) suit products or locales that already use them.
-- For Saudi/Gulf contexts, `ر.س` or `ريال` may both be acceptable; match product convention.
-- Keep currency placement readable in RTL: `29 ريالًا شهريًا`, `ر.س 29` if that is the product standard.
-- Dates and times should favor clarity over literal translation: `غدًا، 9:00 ص`.
-
-Examples elsewhere in this skill (including the huroof reference) may use either digit style — treat their digits as illustrative, not as a numeral recommendation.
-
-### Do Not Over-Translate
-
-Keep these unchanged unless the user requests localization:
-
-- Brand names: `Google`, `Apple Pay`, `Visa`.
-- Product names and plan names.
-- Code, filenames, coupon codes, SKUs.
-- Legal names and API labels.
-
----
+- Preserve the variables, code, data, brands and markup required by the product. Reorder named placeholders and their surrounding text when the format supports it. Preserve the argument order for unindexed positional tokens.
+- Localize whole messages. For Arabic cardinal plurals, use the runtime’s locale rules and verify all six CLDR categories. Check count boundaries, values above 99, and fractions if they are valid.
+- Set and test page direction and language. Isolate inserted values such as email addresses, names, search queries, and order IDs. Check mixed text on the target surface.
+- Format dates, currencies, units, and numbers using the product’s target locale. Preserve identifiers and the semantics of dates, calendars, time zones, and amounts.
+- Write recoverable errors using known product state. Provide visible labels and instructions where needed. Preserve equivalent meaning across the visual text and accessible name.
 
 ## UX Pattern Library
 
 ### Buttons
 
-Use a specific action. The form depends on the product's gender strategy.
+Use a specific action. Match the label to its component and the product’s voice.
 
 | Context | Good | Avoid |
 |---|---|---|
-| Save changes | `حفظ التغييرات` or `احفظ التغييرات` | `حفظ` |
+| Save changes | `حفظ التغييرات` when the object needs naming | A generic label such as `موافق` |
 | Delete account | `حذف الحساب` or `احذف الحساب` | `قم بحذف الحساب` |
 | Start | `ابدأ` | `انقر هنا للبدء` |
 | Sign in | `تسجيل الدخول` or `سجّل الدخول` | `اضغط لتسجيل الدخول` |
@@ -288,11 +205,11 @@ Pattern: what happened + why if useful + how to recover.
 
 | Good | Avoid |
 |---|---|
-| `كلمة المرور غير صحيحة. حاول مرة أخرى.` | `خطأ في الإدخال` |
-| `تعذّر الحفظ. تحقق من اتصالك بالإنترنت.` | `حدث خطأ غير معروف` |
-| `لا توجد مواعيد متاحة حاليًا. جرّب تاريخًا آخر.` | `حدث خطأ في الخادم. الرجاء الانتظار قليلًا أو معاودة المحاولة لاحقًا.` |
+| `تعذّر تسجيل الدخول. تحقق من بيانات الدخول وحاول مرة أخرى.` | `خطأ في الإدخال` |
+| `تعذّر الحفظ. حاول مرة أخرى.` when the cause is unknown | An unverified explanation about the connection |
+| `لا توجد مواعيد متاحة في هذا اليوم. جرّب تاريخًا آخر.` when the service returned zero slots | A server error or retry estimate |
 
-Avoid blame language like `بيانات خاطئة`. Prefer specific, recoverable language.
+Use the actual field and format for local validation. For authentication, use the service’s disclosure policy and avoid revealing whether an account exists. Give a cause or estimate when the system can substantiate it.
 
 ### Success Messages
 
@@ -314,7 +231,7 @@ Pattern: result first, next step only if useful. Who did the action determines t
 | `أرسلنا الرسالة` | Warm active | `تم إرسال الرسالة بنجاح` |
 | `حسابك جاهز. يمكنك الآن تسجيل الدخول.` | Nominal + next step | `تمت عملية التسجيل. يمكنك الآن القيام بتسجيل الدخول.` |
 
-Pick one strategy for system actions and use it consistently across the product.
+Keep tone consistent on comparable confirmations, and choose wording that accurately conveys each outcome.
 
 ### Empty States (الحالة الخالية)
 
@@ -326,17 +243,12 @@ Pattern: why it is empty + useful next step.
 | `لا توجد نتائج لـ"قهوة". جرّب كلمات بحث مختلفة.` | `لم يتم العثور على نتائج.` |
 | `قائمتك فارغة. أضف عناصر لتبدأ.` | `لا يوجد عناصر.` |
 
-The examples above are fine, but tighter or warmer variants are often better:
-
-- **Tighter:** `لا رسائل` (لا النافية للجنس) is more concise than `لا توجد رسائل` — both correct.
-- **Active نحن** when the product is the one searching: `لم نجد نتائج لـ"قهوة"` reads more accurate than `لا توجد نتائج`.
-- **Warmer/personal:** `ليس عندك رسائل بعد` or `لم ترِد عليك رسائل` feel closer to natural speech than `لا توجد رسائل بعد`.
-- **`ما` as negation:** `ما وجدنا نتائج` is valid فصحى and feels natural. Use it as a locale/tone choice — `ما وجدنا` is fine فصحى, but `ما عندك` leans عامية, so reserve the `ما عندك`-type for products that intentionally use a lighter, Gulf-leaning register.
+Choose an empty-state message for the actual state. A first-use screen can explain how to add content. A search with no results can suggest changing the query. A retrieval failure needs its own message and recovery action.
 
 ### Forms
 
 - Labels: stable noun phrases like `البريد الإلكتروني`, `رقم الهاتف`, `تاريخ الميلاد`.
-- Placeholders: examples, not instructions: `name@example.com`, `05XXXXXXXX`.
+- Placeholders can show an example, such as `name@example.com`. If showing a phone example, match the countries and number formats the field accepts.
 - Helper text: brief and specific: `8 أحرف على الأقل`.
 - Do not hide the label inside the placeholder.
 - Validation should say exactly what to fix: `أدخل بريدًا إلكترونيًا صحيحًا`.
@@ -348,7 +260,7 @@ Title and body must complement each other, not repeat.
 - Title: `وصل الطلب`
 - Body: `يمكنك تتبّع حالته من صفحة الطلبات.`
 
-Keep titles under 40 characters when possible.
+Check title length against the product’s notification surface. Preview truncation using the target device and text size.
 
 ### Modals and Destructive Actions
 
@@ -381,8 +293,7 @@ Why: removes bureaucratic filler, names the failed action, and gives recovery.
 ### Payment Failure
 
 Bad: `فشلت عملية الدفع الخاصة بك. يرجى المحاولة مرة أخرى لاحقًا.`
-Better: `تعذّر الدفع. تحقق من البطاقة أو جرّب طريقة دفع أخرى.`
-Why: concise, specific, and gives useful alternatives.
+Better: `تعذّر إتمام الدفع. حاول مرة أخرى.` when failure is confirmed and retry is supported. If the payment is pending, say `دفعتك قيد المعالجة` and give the product’s available status path.
 
 ### Delete Account Modal
 
@@ -393,8 +304,7 @@ Why: states the consequence and makes the destructive action explicit.
 ### Search Empty State
 
 Bad: `لم يتم العثور على نتائج.`
-Better: `لا توجد نتائج لـ"{query}". جرّب كلمة أخرى أو غيّر عوامل التصفية.`
-Why: keeps the query visible and preserves `{query}` exactly.
+Better: `لا توجد نتائج تطابق «{query}». جرّب كلمة أخرى أو عدّل عوامل التصفية.` Preserve `{query}` exactly and isolate its rendered value.
 
 ### Subscription Cancellation
 
@@ -428,11 +338,9 @@ Tone by context:
 - Warning/destructive action: direct, calm, consequence-focused.
 - Legal/privacy/payment: precise and slightly more formal.
 
-### Dialect and Register
+### Dialect and register
 
-Colloquial words (`عشان`، `الحين`، `قدها`، `حنا`) are not errors in themselves. They sit at the `فصحى بلمسة عامية` end of the register spectrum above, so use them only when the product's voice deliberately lives there (a youthful or local brand), and use the فصحى equivalent otherwise (`عشان` → `لـ`/`حتى`، `الحين` → `الآن`).
-
-When you flag a colloquial word, identify it simply as عامية. Name a specific region only when it is both accurate and changes the decision: `الحين` and `قدها` carry a clear Gulf/Saudi lean that affects audience fit, so noting it helps. But a pan-Arab word like `عشان` belongs to no single dialect, so calling it 'Saudi' is inaccurate. Frame any regional note as 'Gulf-leaning' or 'regional', not as belonging to one country.
+Use simplified Modern Standard Arabic for a broad audience. Use dialect if the brief calls for it, then check uncertain forms against the target market or with a local reviewer. Apply the product glossary to equivalent controls. The [regional wording examples](references/production-localization.md#regional-wording) show how to evaluate a term using evidence from a local product.
 
 ---
 
@@ -448,11 +356,11 @@ Pick one term per concept and reuse it. If the product already has terminology, 
 | Cart | `السلة` | E-commerce default. |
 | Checkout | `إتمام الطلب` or `الدفع` | Depends on step. |
 | Subscription | `الاشتراك` | The subscription itself. |
-| Plan / tier | `الباقة` | Use `باقة` for a pricing tier/bundle. Avoid `الخطة` here — `خطة` means a course of action, so it's a calque for "plan." |
+| Plan / tier | `الباقة` | `باقة` suits bundles and many subscription tiers. Use the product term for the concept, such as `خطة الاشتراك` when that is the established label. |
 | Settings | `الإعدادات` | Stable noun. |
 | Notifications | `الإشعارات` | Do not alternate with التنبيهات unless differentiated. |
 | Privacy | `الخصوصية` | Legal/privacy surfaces. |
-| Continue | `متابعة` or `تابع` | Match gender strategy. |
+| Continue | `متابعة` or `تابع` | Match component style. |
 | Try again | `حاول مرة أخرى` | Errors. |
 
 ---
@@ -462,13 +370,13 @@ Pick one term per concept and reuse it. If the product already has terminology, 
 Read `references/arabic-grammar-guide.md` for complete grammar and spelling guidance. Key rules:
 
 - Use Arabic comma `،`, not English comma, inside Arabic sentences.
-- Use `أو`, not `/`, for alternatives.
+- Use `أو` when it makes alternatives clearer in prose.
 - No extra alif on present-tense verbs: `نرجو`, not `نرجوا`.
-- Drop extra alif after tanween on hamza: `مساءً`, not `مساءًا`.
+- After a final hamza preceded by alif, write `مساءً`. Check other forms separately, such as `جزءًا` and `شيئًا`.
 - Avoid diacritics unless needed for meaning.
 - Distinguish taa marbuta `ة` from haa `ه`.
 - Use punctuation sparingly; avoid `!!`, `...`, and decorative punctuation.
-- Avoid the em dash (`—`) in Arabic copy; it is a Latin convention with no native place in Arabic. Use the Arabic comma `،`, a colon, parentheses, or split into two sentences.
+- Follow the product’s punctuation conventions. Check punctuation and quotation marks next to mixed-direction values.
 - Name calques in Arabic: use `عرنجية` (or `ترجمة حرفية` / `نقل حرفي`). "Calque" is an internal English label only; never transliterate it as «كالك» or «كالق».
 
 ---
@@ -477,15 +385,17 @@ Read `references/arabic-grammar-guide.md` for complete grammar and spelling guid
 
 - Read `references/anti-patterns.md` when auditing copy for عرنجي, literal translation, over-formality, verbosity, or stiff phrasing.
 - Read `references/arabic-grammar-guide.md` when checking grammar, spelling, gender agreement, passive forms, اسم التفضيل, اسم المفعول, punctuation, or formatting.
-- Read `references/arabic-huroof-reference.md` when choosing or reviewing prepositions, especially payment, price, location, destination, reporting, availability, linking accounts, and cause/purpose copy — and for verb–preposition government (which حرف a specific verb takes).
+- Read `references/arabic-huroof-reference.md` for the meaning of particles and verb–preposition combinations in context.
+- Read `references/production-localization.md` for variables, plurals, bidi, formatting and accessible interfaces.
+- Read `references/source-register.md` when checking disputed claims, filling an evidence gap, or reviewing a source for inclusion.
 
 ---
 
 ## Quick عرنجي Detector
 
-Rewrite if the copy:
+Review these patterns. Suggest a rewrite when it preserves meaning and improves the interface:
 
-1. Uses `تم` + مصدر where a direct verb, passive, active نحن, or nominal sentence is better — unless it expresses genuine completion (`تمّ/اكتمل التحميل`).
+1. Uses `تم` with a verbal noun where a direct result or action reads more clearly.
 2. Uses `قم بـ` or `القيام بـ`.
 3. Uses `لقد قمت بـ`.
 4. Uses `الخاص بك` instead of a possessive suffix.
@@ -511,10 +421,10 @@ Before finalizing Arabic UX copy, verify:
 3. It sounds natural in فصحى مبسطة.
 4. The next step is clear.
 5. The tone fits the moment.
-6. Gender strategy is consistent.
-7. Placeholders, tags, links, codes, and product names are preserved exactly.
-8. Dynamic counts have correct Arabic plural handling.
-9. Numerals, currency, dates, punctuation, and RTL mixed text follow product conventions.
+6. Equivalent controls use consistent wording and the form of address fits each surface.
+7. The source meaning, user permissions and product state are intact. Required tokens and argument semantics are preserved.
+8. Dynamic counts work in all reachable Arabic plural categories, including fallback and boundary values.
+9. Locale formatting, bidi and accessible names or status text work on the target surface.
 10. It avoids the عرنجي patterns above unless there is a deliberate reason.
 
 ---
